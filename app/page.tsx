@@ -1,14 +1,29 @@
-// import Image from "next/image";
-
-// import Bio from "@/components/Bio";
-import MainPage from "@/components/MainPage";
+import Dock from "@/components/Dock";
+import SmoothScroll from "@/components/SmoothScroll";
+import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
+import About from "@/components/About";
+import Work from "@/components/Work";
+import Experience from "@/components/Experience";
+import Stack from "@/components/Stack";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    
-    <div className="bg-zinc-950 min-h-screen pt-8">
-      <MainPage />
-    </div>
-    
+    <>
+      <SmoothScroll />
+      <Dock />
+      <main>
+        <Hero />
+        <Marquee />
+        <About />
+        <Work />
+        <Experience />
+        <Stack />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
