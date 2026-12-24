@@ -1,6 +1,6 @@
 /**
  * Single source of truth for every piece of content on the page.
- * Sourced from ISameer_resume.pdf, the Vercel deployments and github.com/sameer1130.
+ * Sourced from Sameer-Kamble-Resume.pdf, the Vercel deployments and github.com/sameer1130.
  */
 
 export const site = {
@@ -14,61 +14,46 @@ export const site = {
   resume: "/Sameer-Kamble-Resume.pdf",
   github: "https://github.com/sameer1130",
   linkedin: "https://www.linkedin.com/in/sameer-kamble11/",
-  avatar: "/Images/3d-face1.jpg",
   available: true,
   url: "https://www.sameerkamble.com",
 } as const;
 
 export const nav = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
   { id: "work", label: "Work" },
-  { id: "experience", label: "Experience" },
+  { id: "record", label: "Record" },
   { id: "stack", label: "Stack" },
   { id: "contact", label: "Contact" },
 ] as const;
 
-export type SectionId = (typeof nav)[number]["id"];
-
-/** Rays that fan out around the hero avatar — his stack, used as decoration. */
-export const heroRays = [
-  "Django", "Next.js", "Python", "PostgreSQL", "Celery", "React",
-  "Docker", "AWS", "Redis", "Kafka", "TypeScript", "GraphQL",
-];
-
 export const bio = [
-  "I'm a full stack engineer with 2+ years of full-time experience building scalable, cloud-native applications — and a bias toward the backend. Front-end work is familiar territory, but the thrill is in architecting the core systems that make a seamless experience possible in the first place.",
+  "I'm a full stack engineer with 2+ years of full-time experience building scalable, cloud-native applications, and a bias toward the backend. Front-end work is familiar territory, but the thrill is in architecting the core systems that make a seamless experience possible in the first place.",
   "Most of my day is Django, Python and React/Next.js: production REST APIs, asynchronous pipelines on Celery and Redis, and event-driven workflows that keep long jobs off the request path. I've shipped across AWS, GCP and Azure.",
   "I hold an M.Eng in Software Engineering from Concordia University in Montréal. Outside client work I build things that push on distributed systems, real-time transport and payments.",
 ];
 
 export const services = [
   {
-    id: "web",
     title: "Backend & APIs",
     description:
-      "Production REST APIs in Django and Node — typed contracts, relational data models and throughput that holds up under load.",
+      "Production REST APIs in Django and Node: typed contracts, relational data models and throughput that holds up under load.",
     tags: ["Django", "DRF", "Node.js", "PostgreSQL"],
   },
   {
-    id: "ai",
     title: "Async & Event Pipelines",
     description:
       "Celery, Kafka and Redis for non-blocking background processing, chained triggers and reliable event-driven workflows.",
     tags: ["Celery", "Kafka", "Redis"],
   },
   {
-    id: "web3",
     title: "Cloud & DevOps",
     description:
       "Multi-cloud deployments across AWS, GCP and Azure with Docker, Kubernetes and CI/CD that makes releases boring.",
     tags: ["AWS", "Docker", "Kubernetes", "CI/CD"],
   },
   {
-    id: "design",
     title: "Product Front-ends",
     description:
-      "React, Next.js and Vue interfaces — including interactive analytics dashboards that turn raw data into decisions.",
+      "React, Next.js and Vue interfaces, including interactive analytics dashboards that turn raw data into decisions.",
     tags: ["Next.js", "Vue.js", "Chart.js"],
   },
 ];
@@ -83,7 +68,6 @@ export type Project = {
   image?: string;
   live?: string;
   github?: string;
-  featured?: boolean;
   /** shown as a small caveat chip next to the links */
   note?: string;
 };
@@ -95,12 +79,11 @@ export const projects: Project[] = [
     kind: "Editorial studio site",
     year: "2026",
     description:
-      "An editorial-brand site built like a printed issue — volume/issue masthead, switchable themes and a type system that carries the whole layout.",
+      "An editorial-brand site built like a printed issue: volume/issue masthead, switchable themes and a type system that carries the whole layout.",
     tags: ["Next.js", "JavaScript", "Motion"],
     image: "/Images/projects/press-company.jpeg",
     live: "https://the-press-company.vercel.app",
     github: "https://github.com/sameer1130/the-press-company",
-    featured: true,
   },
   {
     n: "02",
@@ -113,7 +96,6 @@ export const projects: Project[] = [
     image: "/Images/projects/real-estate.jpeg",
     live: "https://real-estate-three-sable.vercel.app",
     github: "https://github.com/sameer1130/real-estate",
-    featured: true,
   },
   {
     n: "03",
@@ -121,12 +103,11 @@ export const projects: Project[] = [
     kind: "Jewellery storefront",
     year: "2026",
     description:
-      "A custom Shopify storefront for a Maharashtrian and anti-tarnish jewellery label — theme development, collection templates, product pages and checkout flow.",
+      "A custom Shopify storefront for a Maharashtrian and anti-tarnish jewellery label: theme development, collection templates, product pages and checkout flow.",
     tags: ["Shopify", "Liquid", "Storefront"],
     image: "/Images/projects/abhigyaart.jpeg",
     live: "https://abhigyaart.com",
-    note: "Store opens to the public soon — the domain is still password-gated",
-    featured: true,
+    note: "Opens to the public soon. The domain is still password-gated.",
   },
   {
     n: "04",
@@ -146,7 +127,7 @@ export const projects: Project[] = [
     kind: "Two-sided job portal",
     year: "2025",
     description:
-      "Candidates browse and apply, companies post and manage listings — one app, two role-scoped surfaces over a shared API.",
+      "Candidates browse and apply, companies post and manage listings: one app, two role-scoped surfaces over a shared API.",
     tags: ["TypeScript", "Next.js", "PostgreSQL"],
     image: "/Images/projects/job-portal.jpeg",
     live: "https://job-portal-eight-ochre.vercel.app",
@@ -162,7 +143,6 @@ export const projects: Project[] = [
     tags: ["Next.js", "Express", "Kafka", "Prisma"],
     image: "/Images/3d-email.jpg",
     github: "https://github.com/sameer1130/Zapier",
-    featured: true,
   },
   {
     n: "07",
@@ -180,7 +160,7 @@ export const projects: Project[] = [
     kind: "Wallet as a service",
     year: "2024",
     description:
-      "Custodial exchange and wallet platform — account abstraction, balance ledgers and transaction settlement behind a typed API.",
+      "Custodial exchange and wallet platform: account abstraction, balance ledgers and transaction settlement behind a typed API.",
     tags: ["TypeScript", "Postgres", "Prisma", "Turborepo"],
     image: "/Images/d-wallet.jpeg",
     github: "https://github.com/sameer1130/wallet-as-a-service",
@@ -191,7 +171,7 @@ export const projects: Project[] = [
     kind: "URL shortener",
     year: "2024",
     description:
-      "Link shortening with click analytics — short-code generation, redirect handling and a per-link stats view.",
+      "Link shortening with click analytics: short-code generation, redirect handling and a per-link stats view.",
     tags: ["TypeScript", "React", "REST"],
     image: "/Images/projects/url-shortener.jpeg",
     live: "https://url-eosin.vercel.app",
@@ -215,7 +195,7 @@ export const projects: Project[] = [
     kind: "Android application",
     year: "2023",
     description:
-      "Android app running a custom-trained YOLO model for live pothole detection — captures GPS coordinates and auto-files municipal complaints.",
+      "Android app running a custom-trained YOLO model for live pothole detection, captures GPS coordinates and auto-files municipal complaints.",
     tags: ["Java", "Android", "YOLO", "Python"],
     image: "/Images/3d-map.jpg",
   },
@@ -225,21 +205,43 @@ export const projects: Project[] = [
     kind: "Statistical calculator",
     year: "2023",
     description:
-      "A statistics engine built to spec with a full test suite — mean, median, mode and dispersion — behind a clean desktop front end.",
+      "A statistics engine built to spec with a full test suite (mean, median, mode and dispersion) behind a clean desktop front end.",
     tags: ["Python", "Testing"],
     image: "/Images/3d-calci.jpg",
     github: "https://github.com/sameer1130/METRICSTICS",
   },
 ];
 
-/** Only projects with artwork can ride the globe. */
-export const globeProjects = projects.filter((p) => p.image);
+/**
+ * The projects you walk through, in order. `silk` is the warp and weft of its cloth;
+ * `print` is a screenshot, or a block-print motif for work with no interface to show.
+ */
+export const walk = [
+  { n: "06", silk: ["#2130d8", "#ff6fae"], print: "relay" },
+  { n: "01", silk: ["#6b1fb5", "#ff7a3c"], print: "shot" },
+  { n: "08", silk: ["#157a2c", "#d9e21f"], print: "ledger" },
+  { n: "02", silk: ["#0077c8", "#8fe8cf"], print: "shot" },
+  { n: "07", silk: ["#c10f3a", "#ff9ccf"], print: "eye" },
+  { n: "03", silk: ["#00706a", "#ffc233"], print: "shot" },
+] as const;
+
+/**
+ * Measured results, all from the résumé. Each is a reduction, so each can be shown as
+ * a hundred blades with that many blown away.
+ */
+export const effects = [
+  { cut: 40, what: "average API response latency", where: "Django REST APIs at PixelDust" },
+  { cut: 70, what: "third-party data-fetch time", where: "automation across AWS, GCP and Azure" },
+  { cut: 25, what: "stress reported by users", where: "EmoSense, adaptive UI from eye tracking" },
+  { cut: 30, what: "design-to-code turnaround", where: "first internship, ABM Knowledgeware" },
+] as const;
 
 export const experience = [
   {
+    force: 7,
     company: "PixelDust Technologies Pvt. Ltd.",
     role: "Full Stack Developer",
-    period: "Mar 2025 — Present",
+    period: "Mar 2025 – Present",
     location: "Mumbai, India",
     current: true,
     bullets: [
@@ -251,21 +253,23 @@ export const experience = [
     ],
   },
   {
+    force: 3,
     company: "Dynacons Systems and Solutions Ltd.",
     role: "Software Developer Intern",
-    period: "Jan 2021 — Jun 2021",
+    period: "Jan 2021 – Jun 2021",
     location: "Mumbai, India",
     bullets: [
       "Built Python backend modules feeding data-processing pipelines and business logic under senior developer mentorship.",
       "Wrote Python scripts for automated data processing and supported PostgreSQL and MySQL database operations.",
-      "Took part in agile workflows — daily standups, code reviews and debugging sessions.",
+      "Took part in agile workflows: daily standups, code reviews and debugging sessions.",
       "Used Git for version control across assigned feature branches, keeping a clean commit history.",
     ],
   },
   {
+    force: 2,
     company: "ABM Knowledgeware Ltd.",
     role: "Web Developer Intern",
-    period: "Jun 2020 — Aug 2020",
+    period: "Jun 2020 – Aug 2020",
     location: "Mumbai, India",
     bullets: [
       "Converted Figma mockups into responsive, pixel-perfect pages with HTML5, CSS3 and JavaScript, cutting design-to-code turnaround by 30%.",
@@ -275,18 +279,29 @@ export const experience = [
   },
 ];
 
+/** The scale's own wording for what each force looks like on land. */
+export const beaufort: Record<number, { name: string; seen: string }> = {
+  1: { name: "Light air", seen: "Direction shown by smoke drift, but not by wind vanes." },
+  2: { name: "Light breeze", seen: "Wind felt on face. Leaves rustle." },
+  3: { name: "Gentle breeze", seen: "Leaves and small twigs in constant motion. Light flags extended." },
+  5: { name: "Fresh breeze", seen: "Small trees in leaf begin to sway." },
+  7: { name: "Near gale", seen: "Whole trees in motion." },
+};
+
 export const education = [
   {
+    force: 5,
     degree: "M.Eng, Software Engineering",
     school: "Concordia University",
     location: "Montréal, Canada",
-    period: "Sept 2022 — May 2024",
+    period: "Sept 2022 – May 2024",
   },
   {
+    force: 1,
     degree: "B.Eng, Computer Engineering",
     school: "University of Mumbai",
     location: "Mumbai, India",
-    period: "Aug 2017 — Aug 2021",
+    period: "Aug 2017 – Aug 2021",
   },
 ];
 
@@ -319,15 +334,4 @@ export const stack = [
     group: "Architecture",
     items: ["Microservices", "Event-Driven Architecture", "Monorepo", "Turborepo", "Zod", "Chart.js"],
   },
-];
-
-/** Flat list for the marquee ticker. */
-export const marqueeItems = stack.flatMap((g) => g.items);
-
-/** Derived so the headline numbers can never drift from the content above. */
-export const stats = [
-  { value: String(projects.length), label: "Projects shipped" },
-  { value: String(stack.reduce((n, g) => n + g.items.length, 0)), label: "Technologies" },
-  { value: "2+", label: "Years full-time" },
-  { value: "3", label: "Clouds shipped on" },
 ];

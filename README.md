@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# sameerkamble.com
 
-## Getting Started
-
-First, run the development server:
+Sameer (समीर) means *breeze*. The site is built on that: you never see wind, or a good
+backend, only what it moves. Everything on the page shares one wind field, and its
+direction and strength come from a live reading for Mumbai.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next.js 16, React 19, three.js. No UI or animation library.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Where | What |
+| --- | --- |
+| `lib/data.ts` | All content. Edit this to change what the site says. |
+| `lib/weather.ts` | Mumbai wind from Open-Meteo, cached for 15 minutes, with a labelled fallback. |
+| `lib/wind.ts` | The shared wind field, pointer and scroll gusts, and the single animation loop. |
+| `lib/silk.ts` | Cloth simulation (verlet) and the shot-silk shader. |
+| `lib/scenes/` | The hero cloth, the walk through the projects, and the textile prints. |
+| `lib/letterforms.ts` | Outlines of the name, generated from Anek. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To walk visitors through a different project, edit `walk` in `lib/data.ts`: pick two silk
+colours and a `print` (a screenshot, or one of the block-print motifs in
+`lib/scenes/prints.ts`).
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+With reduced motion turned on, nothing animates: each cloth is drawn once, already settled.

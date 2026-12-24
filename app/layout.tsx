@@ -1,49 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Instrument_Serif } from "next/font/google";
 import { site } from "@/lib/data";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-sans",
-  weight: "100 900",
+/** Anek, by Ek Type in Mumbai. Latin subset; see AnekLatin-OFL.txt. */
+const anek = localFont({
+  src: "./fonts/AnekLatin.woff2",
+  variable: "--font-anek",
+  weight: "100 800",
   display: "swap",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-mono",
-  weight: "100 900",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["italic", "normal"],
-  variable: "--font-serif",
-  display: "swap",
-});
+const description =
+  "Full stack software engineer, backend first. Django, Python, Kafka and React/Next.js. M.Eng, Concordia University. Based in Mumbai, open to work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s · ${site.name}`,
-  },
-  description:
-    "Full Stack Software Engineer with 2+ years building scalable, cloud-native applications in Django, Python and React/Next.js. M.Eng, Concordia University.",
+  title: { default: `${site.name}, ${site.role}`, template: `%s · ${site.name}` },
+  description,
   keywords: [
-    "Sameer Kamble",
-    "full stack developer",
-    "software engineer",
-    "Django",
-    "Python",
-    "Next.js",
-    "React",
-    "Mumbai",
-    "portfolio",
+    "Sameer Kamble", "full stack developer", "software engineer", "backend engineer",
+    "Django", "Python", "Kafka", "Next.js", "React", "Mumbai", "portfolio",
   ],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
@@ -52,40 +30,28 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — ${site.role}`,
-    description:
-      "Full Stack Software Engineer — Django, Python, React/Next.js. Building scalable cloud-native applications.",
+    title: `${site.name}, ${site.role}`,
+    description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
-    description:
-      "Full Stack Software Engineer — Django, Python, React/Next.js. Building scalable cloud-native applications.",
-  },
+  twitter: { card: "summary_large_image", title: `${site.name}, ${site.role}`, description },
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f2ea" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#cfe0ee" };
 
-/** Applies the stored theme before first paint so there's no flash. */
-const themeScript = `(function(){try{var s=localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: light)").matches;if(s==="light"||(!s&&d))document.documentElement.classList.add("light")}catch(e){}})()`;
+/**
+ * The sky matches Mumbai's: day from 06:30 to 18:30 IST, night otherwise, unless the
+ * visitor has picked one. Runs before first paint so there is no flash.
+ */
+const skyScript = `(function(){var d=document.documentElement,s;try{s=localStorage.getItem("sky")}catch(e){}if(s!=="day"&&s!=="night"){var m=(Date.now()/6e4+330)%1440;s=m>=390&&m<1110?"day":"night"}d.dataset.sky=s})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={anek.variable} data-sky="day" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: skyScript }} />
       </head>
-      <body className="grain antialiased">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

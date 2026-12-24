@@ -1,29 +1,28 @@
-import Dock from "@/components/Dock";
-import SmoothScroll from "@/components/SmoothScroll";
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import About from "@/components/About";
-import Work from "@/components/Work";
-import Experience from "@/components/Experience";
-import Stack from "@/components/Stack";
+import Effects from "@/components/Effects";
+import Walk from "@/components/Walk";
+import AllWork from "@/components/AllWork";
+import Record from "@/components/Record";
+import Bunting from "@/components/Bunting";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import { mumbaiWind } from "@/lib/weather";
 
-export default function Home() {
+export default async function Home() {
+  const reading = await mumbaiWind();
   return (
     <>
-      <SmoothScroll />
-      <Dock />
+      <a href="#work" className="skip">Skip to work</a>
+      <Nav />
       <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Work />
-        <Experience />
-        <Stack />
-        <Contact />
+        <Hero reading={reading} />
+        <Effects />
+        <Walk />
+        <AllWork />
+        <Record />
+        <Bunting />
       </main>
-      <Footer />
+      <Contact />
     </>
   );
 }
